@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+* {
+    font-family: 'Roboto';
+}
+
+.row-done {
+  background-color: #F5F5F5 !important;
+}
+
+.row-pending {
+  background-color: #FFFFFF !important; 
+}
+
+@media (max-width: 768px) {
+  .tytleSingin {
+    font-size: 34px !important;
+  }
+}
