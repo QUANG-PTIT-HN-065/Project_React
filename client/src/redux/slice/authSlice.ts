@@ -1,93 +1,75 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
-import { authApi } from '../../ultils/callAPI';
-import type { SigninForm, LoginForm, AuthUser } from '../../interface/interface';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { loginUserApi, registerUser } from "../../apis/API";
+import type { Users, LoginForm } from "../../interface/interface";
 
-export const signupUser = createAsyncThunk(
-  'auth/signup',
-  async (userData: SigninForm) => {
-    const response = await authApi.signup(userData);
-    localStorage.setItem('token', response.token);
-    localStorage.setItem('statusAdmin', 'true'); 
-    return response;
-  }
-);
-
-export const loginUser = createAsyncThunk(
-  'auth/login',
-  async (credentials: LoginForm) => {
-    const response = await authApi.login(credentials);
-    localStorage.setItem('token', response.token);
-    localStorage.setItem('statusAdmin', 'true'); 
-    return response;
-  }
-);
-
-export const logoutUser = createAsyncThunk(
-  'auth/logout',
-  async () => {
-    await authApi.logout();
-    localStorage.removeItem('token');
-    localStorage.removeItem('statusAdmin');
-  }
-);
+const storedUser = localStorage.getItem("user");
 
 interface AuthState {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
+  user: Users | null;
   loading: boolean;
   error: string | null;
+  isAuthenticated: boolean;
 }
 
 const initialState: AuthState = {
-  user: null,
-  isAuthenticated: !!localStorage.getItem('token'),
+  user: storedUser ? JSON.parse(storedUser) : null, 
   loading: false,
   error: null,
+  isAuthenticated: !!storedUser, 
 };
 
+// ==================== LOGIN ====================
+export const loginUser = createAsyncThunk(
+  "auth/loginUser",
+  async (data: LoginForm, { rejectWithValue }) => {
+    try {
+      const response = await loginUserApi(data);
+
+      localStorage.setItem("user", JSON.stringify(response));
+
+      return response;
+    } catch (err: unknown) {
+      let message = "An error occurred";
+      if (err instanceof Error) {
+        message = err.message;
+      }
+      return rejectWithValue(message);
+    }
+  }
+);
+
+// ==================== REGISTER ====================
+export const registerUserThunk = createAsyncThunk(
+  "auth/registerUser",
+  async (user: Users, { rejectWithValue }) => {
+    try {
+      const response = await registerUser(user);
+      return response;
+    } catch (err: unknown) {
+      let message = "An error occurred";
+      if (err instanceof Error) {
+        message = err.message;
+      }
+      return rejectWithValue(message);
+    }
+  }
+);
+
+// ==================== SLICE ====================
 const authSlice = createSlice({
-  name: 'auth',
+  name: "auth",
   initialState,
   reducers: {
     clearError: (state) => {
       state.error = null;
     },
-    setUser: (state, action: PayloadAction<AuthUser>) => {
-      state.user = action.payload;
-      state.isAuthenticated = true;
-    },
-    clearUser: (state) => {
-      state.user = null;
-      state.isAuthenticated = false;
-      state.error = null;
-    },
     logout: (state) => {
       state.user = null;
       state.isAuthenticated = false;
-      state.error = null;
-      localStorage.removeItem('token');
-      localStorage.removeItem('statusAdmin');
+      localStorage.removeItem("user"); 
     },
   },
   extraReducers: (builder) => {
-    builder
-      // Signup
-      .addCase(signupUser.pending, (state) => {
-        state.loading = true;
-        state.error = null;
-      })
-      .addCase(signupUser.fulfilled, (state, action) => {
-        state.loading = false;
-        state.user = action.payload.user;
-        state.isAuthenticated = true;
-      })
-      .addCase(signupUser.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.error.message || 'Đăng ký thất bại';
-      });
-
-    // Login
     builder
       .addCase(loginUser.pending, (state) => {
         state.loading = true;
@@ -95,29 +77,22 @@ const authSlice = createSlice({
       })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.user = action.payload.user;
+        state.user = action.payload;
         state.isAuthenticated = true;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'Đăng nhập thất bại';
-      });
-
-    // Logout
-    builder
-      .addCase(logoutUser.fulfilled, (state) => {
-        state.loading = false;
-        state.user = null;
-        state.isAuthenticated = false;
+        state.error = action.payload as string;
       })
-      .addCase(logoutUser.rejected, (state, action) => {
+      .addCase(registerUserThunk.fulfilled, (state) => {
         state.loading = false;
-        state.error = action.error.message || 'Đăng xuất thất bại';
-        state.user = null;
-        state.isAuthenticated = false;
+      })
+      .addCase(registerUserThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as string;
       });
   },
 });
 
-export const { clearError, setUser, clearUser, logout } = authSlice.actions;
+export const { clearError, logout } = authSlice.actions;
 export default authSlice.reducer;

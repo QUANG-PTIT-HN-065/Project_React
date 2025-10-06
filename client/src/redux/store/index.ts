@@ -1,12 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import subjectReducer from '../slice/subjectSlice';
 import authReducer from '../slice/authSlice';
-
+import lessonReducer from "../slice/lessonSlice";
 
 const store = configureStore({
   reducer: {
     auth: authReducer,
     subjects: subjectReducer,
+    lessons: lessonReducer,
   },
 });
 

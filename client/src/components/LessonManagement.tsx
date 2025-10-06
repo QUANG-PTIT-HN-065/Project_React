@@ -1,20 +1,63 @@
-import React, { useState } from "react";
-import { Table, Button, Select } from "antd";
+import React, { useEffect, useState, useMemo } from "react";
+import { Table, Button, Select, message } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import type { Lessons } from "../interface/interface";
+import { useAppDispatch, useAppSelector } from "../hooks/hook";
+import { fetchLessons, deleteLesson, toggleStatus } from "../redux/slice/lessonSlice";
+import LessonModal from "../components/LessonModal";
 
 const LessonManagement: React.FC = () => {
-  const [data, setData] = useState<Lessons[]>([
-    { id: 1, lesson_name: "Session 01 - Tổng quan về HTML", subject_id: 2, time: 45, status: "completed", created_at: "" },
-    { id: 2, lesson_name: "Session 02 - Thẻ Inline và Block", subject_id: 2, time: 60, status: "incomplete", created_at: "" },
-    { id: 3, lesson_name: "Session 03 - Form và Table", subject_id: 2, time: 40, status: "completed", created_at: "" },
-    { id: 4, lesson_name: "Session 04 - CSS cơ bản", subject_id: 2, time: 45, status: "incomplete", created_at: "" },
-    { id: 5, lesson_name: "Session 05 - CSS layout", subject_id: 2, time: 60, status: "incomplete", created_at: "" },
-  ]);
+  const dispatch = useAppDispatch();
+  const { data, loading } = useAppSelector((state) => state.lessons);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [editLesson, setEditLesson] = useState<Lessons | null>(null);
+  const [filterSubject, setFilterSubject] = useState<string>("all");
 
-  const toggleStatus = (id: number) => {
-    setData((prev) => prev.map((lesson) => (lesson.id === id ? { ...lesson, status: lesson.status === "completed" ? "incomplete" : "completed" } : lesson)));
+  const subjects = useMemo(() => {
+    return Array.from(new Set(data.map((l) => l.subject_name)));
+  }, [data]);
+
+  const sortLessons = (lessons: Lessons[]) => {
+    return [...lessons].sort((a, b) => {
+      const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return timeB - timeA;
+    });
+  };
+
+  const filteredData = useMemo(() => {
+  const result =
+    filterSubject === "all"
+      ? data
+      : data.filter((lesson) => lesson.subject_name === filterSubject);
+
+  return sortLessons(result); 
+}, [data, filterSubject]);
+
+
+  useEffect(() => {
+    dispatch(fetchLessons());
+  }, [dispatch]);
+
+  const handleDelete = async (id: number) => {
+    try {
+      await dispatch(deleteLesson(id)).unwrap();
+      message.success("Xóa thành công!");
+    } catch {
+      message.error("Không thể xóa bài học!");
+    }
+  };
+
+  const handleToggleStatus = async (id: number, newStatus?: "completed" | "incomplete") => {
+    const lesson = data.find((l) => l.id === id);
+    if (!lesson) return;
+    const status = newStatus ?? (lesson.status === "completed" ? "incomplete" : "completed");
+    try {
+      await dispatch(toggleStatus({ id, status })).unwrap();
+    } catch {
+      message.error("Không thể cập nhật trạng thái!");
+    }
   };
 
   const columns: ColumnsType<Lessons> = [
@@ -48,10 +91,17 @@ const LessonManagement: React.FC = () => {
     {
       title: "Chức năng",
       key: "action",
-      render: () => (
+      render: (_, record) => (
         <div className="flex gap-3">
-          <Button type="text" danger icon={<DeleteOutlined />} />
-          <Button type="text" icon={<EditOutlined />} />
+          <Button type="text" danger icon={<DeleteOutlined />} onClick={() => handleDelete(record.id)} />
+          <Button
+            type="text"
+            icon={<EditOutlined />}
+            onClick={() => {
+              setEditLesson(record);
+              setModalOpen(true);
+            }}
+          />
         </div>
       ),
     },
@@ -60,15 +110,19 @@ const LessonManagement: React.FC = () => {
   const rowSelection = {
     selectedRowKeys: data.filter((d) => d.status === "completed").map((d) => d.id),
     onSelect: (record: Lessons) => {
-      toggleStatus(record.id);
+      handleToggleStatus(record.id);
     },
-    onChange: (selectedRowKeys: React.Key[]) => {
-      setData((prev) =>
-        prev.map((lesson) => ({
-          ...lesson,
-          status: selectedRowKeys.includes(lesson.id) ? "completed" : "incomplete",
-        }))
-      );
+    onChange: async (selectedRowKeys: React.Key[]) => {
+      try {
+        for (const lesson of data) {
+          const newStatus = selectedRowKeys.includes(lesson.id) ? "completed" : "incomplete";
+          if (lesson.status !== newStatus) {
+            await dispatch(toggleStatus({ id: lesson.id, status: newStatus })).unwrap();
+          }
+        }
+      } catch {
+        message.error("Không thể cập nhật trạng thái hàng loạt!");
+      }
     },
   };
 
@@ -82,18 +136,23 @@ const LessonManagement: React.FC = () => {
           alignItems: "center",
         }}
       >
-        <h1 className="text-xl font-semibold">Môn học</h1>
+        <h1 className="text-xl font-semibold">Bài học</h1>
         <div className="flex gap-2">
           <Select
-            defaultValue="all"
+            value={filterSubject}
             style={{ width: 200 }}
-            options={[
-              { value: "all", label: "Lọc Theo Môn Học" },
-              { value: "active", label: "Đang học" },
-              { value: "inactive", label: "Ngừng học" },
-            ]}
+            onChange={(value) => setFilterSubject(value)}
+            options={[{ value: "all", label: "Lọc Theo Môn Học" }, ...subjects.map((s) => ({ value: s, label: s }))]}
           />
-          <Button type="primary">Thêm mới bài học</Button>
+          <Button
+            type="primary"
+            onClick={() => {
+              setEditLesson(null);
+              setModalOpen(true);
+            }}
+          >
+            Thêm mới bài học
+          </Button>
         </div>
       </div>
 
@@ -101,10 +160,13 @@ const LessonManagement: React.FC = () => {
         rowKey="id"
         rowSelection={rowSelection}
         columns={columns}
-        dataSource={data}
+        dataSource={filteredData}
+        loading={loading}
         rowClassName={(record) => (record.status === "completed" ? "row-done" : "row-pending")}
         pagination={{ pageSize: 4 }}
       />
+
+      <LessonModal open={modalOpen} onClose={() => setModalOpen(false)} editData={editLesson} />
     </div>
   );
 };

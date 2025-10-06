@@ -1,104 +1,113 @@
 {
   "users": [
     {
-      "id": 1,
-      "first_name": "Nguyễn Văn",
-      "last_name": "Nam",
-      "gender": 0,
-      "date_of_birth": "20/02/2023",
-      "address": "Thanh Xuân, Hà Nội",
-      "avatar": "https://example.com/avatar.jpg",
-      "email": "nvnam@gmail.com",
-      "password": "123456",
-      "phone_number": "0988787671",
-      "created_at": "2021-01-01T00:00:00Z"
-    },
-    {
-      "last_name": "tran",
+      "id": 1759681769179,
       "first_name": "quang",
+      "last_name": "tran",
       "email": "quang@gami.nv",
-      "password": "Quang12345",
+      "password": "Quang1234",
       "agreement": true,
-      "id": 2
+      "created_at": "2025-10-05T16:29:29.179Z"
     }
   ],
   "subjects": [
     {
-      "id": 1,
+      "id": 4,
       "subject_name": "HTML, CSS",
       "created_at": "2022-03-01T00:00:00.000Z",
-      "status": "completed"
+      "status": "incomplete"
     },
     {
-      "id": 2,
-      "subject_name": "Javascript",
-      "created_at": "2022-03-01T00:00:00.000Z",
-      "status": "incomplete"
+      "subject_name": "Python",
+      "status": "completed",
+      "id": 1759685405438,
+      "created_at": "2025-10-05T17:30:05.438Z"
+    },
+    {
+      "subject_name": "Lập Trình C",
+      "status": "incomplete",
+      "id": 1759688595283,
+      "created_at": "2025-10-05T18:23:15.283Z"
+    },
+    {
+      "subject_name": "MySQL",
+      "status": "completed",
+      "id": 1759711866893,
+      "created_at": "2025-10-06T00:51:06.893Z"
     }
   ],
   "lessons": [
     {
       "id": 1,
-      "subject_name": "Lập Trình C",
-      "lesson_id": [],
-      "status": "completed",
-      "created_at": ""
+      "lesson_name": "Lập Trình C",
+      "time": "120 phút",
+      "subject_name": "C",
+      "status": "incomplete",
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 2,
-      "subject_name": "Lập trình Frontend với ReactJS",
-      "lesson_id": [],
+      "lesson_name": "Lập trình Frontend với ReactJS",
+      "time": "120 phút",
+      "subject_name": "HTML, CSS",
       "status": "incomplete",
-      "created_at": ""
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 3,
-      "subject_name": "Lập trình Backend với Spring boot",
-      "lesson_id": [],
+      "lesson_name": "Lập trình Backend với Spring boot",
+      "time": "120 phút",
+      "subject_name": "Backend",
       "status": "incomplete",
-      "created_at": ""
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 4,
-      "subject_name": "Lập trình Frontend với VueJS",
-      "lesson_id": [],
-      "status": "completed",
-      "created_at": ""
+      "lesson_name": "Lập trình Frontend với VueJS",
+      "time": "120 phút",
+      "subject_name": "Frontend",
+      "status": "incomplete",
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 5,
-      "subject_name": "Giải Tích",
-      "lesson_id": [],
-      "status": "completed",
-      "created_at": ""
+      "lesson_name": "Giải Tích",
+      "time": "120 phút",
+      "subject_name": "HTML, CSS",
+      "status": "incomplete",
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 6,
-      "subject_name": "Cấu Trúc Dữ Liệu Và Giải Thuật",
-      "lesson_id": [],
+      "lesson_name": "Cấu Trúc Dữ Liệu Và Giải Thuật",
+      "time": "120 phút",
+      "subject_name": "câu trúc dữ liệu",
       "status": "incomplete",
-      "created_at": ""
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 7,
-      "subject_name": "Triết Học Đại Cương",
-      "lesson_id": [],
+      "lesson_name": "Triết Học Đại Cương",
+      "time": "120 phút",
+      "subject_name": "HTML, CSS",
       "status": "incomplete",
-      "created_at": ""
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 8,
-      "subject_name": "Toán cao cấp",
-      "lesson_id": [],
+      "lesson_name": "Toán cao cấp",
+      "time": "120 phút",
+      "subject_name": "HTML, CSS",
       "status": "incomplete",
-      "created_at": ""
+      "created_at": "2020-10-06T02:00:59.719Z"
     },
     {
       "id": 9,
-      "subject_name": "Tiếng Anh chuyên ngành",
-      "lesson_id": [],
-      "status": "completed",
-      "created_at": ""
+      "lesson_name": "Tiếng Anh chuyên ngành",
+      "time": "120 phút",
+      "subject_name": "HTML, CSS",
+      "status": "incomplete",
+      "created_at": "2020-10-06T02:00:59.719Z"
     }
   ]
 }

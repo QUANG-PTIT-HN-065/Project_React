@@ -11,10 +11,6 @@ export const router = createBrowserRouter([
         element: React.createElement(Login),
     },
     {
-        path: "/login",
-        element: React.createElement(Login),
-    },
-    {
         path: "/signin",
         element: React.createElement(Register),
     },
@@ -23,6 +19,6 @@ export const router = createBrowserRouter([
         element: React.createElement(ProtectedRoute, {
             children: React.createElement(SubjectsPage)
         })
-    }
+    },
 
 ])

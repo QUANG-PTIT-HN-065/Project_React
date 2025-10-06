@@ -20,9 +20,11 @@ export default function SidebarSubject({ activeKey, onMenuClick }: SidebarSubjec
         break;
       case "2":
         onMenuClick("subject");
+        sessionStorage.setItem("page", "subject");
         break;
       case "3":
         onMenuClick("lesson");
+        sessionStorage.setItem("page", "lesson");
         break;
       default:
         break;

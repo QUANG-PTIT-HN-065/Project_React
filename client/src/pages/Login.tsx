@@ -3,7 +3,7 @@ import { Form, Input, Button, Typography, message } from "antd";
 import type { ValidateErrorEntity } from "rc-field-form/lib/interface";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import type { LoginForm } from "../interface/interface";
-import { useAppSelector, useAppDispatch } from "../redux/hooks";
+import { useAppSelector, useAppDispatch } from "../hooks/hook";
 import { loginUser, clearError } from "../redux/slice/authSlice";
 
 const { Title, Text } = Typography;
@@ -12,13 +12,19 @@ const Login: React.FC = () => {
   const [form] = Form.useForm<LoginForm>();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { loading, error, isAuthenticated } = useAppSelector(state => state.auth);
+  const { loading, error, isAuthenticated, user } = useAppSelector(state => state.auth);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/subjects');
+    if (isAuthenticated && user) {
+      if (user.role === "admin") {
+        sessionStorage.setItem("page", "subject");
+        navigate("/subjects");
+      } else {
+        navigate("/home");
+      }
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, user, navigate]);
+
   useEffect(() => {
     return () => {
       dispatch(clearError());
@@ -29,7 +35,6 @@ const Login: React.FC = () => {
     try {
       await dispatch(loginUser(values)).unwrap();
       message.success("Đăng nhập thành công!");
-      navigate('/subjects'); 
     } catch (err: unknown) {
       if (err instanceof Error) {
         message.error(err.message || "Đăng nhập thất bại");
@@ -67,10 +72,10 @@ const Login: React.FC = () => {
         </Title>
         <Text type="secondary">Đăng nhập vào tài khoản của bạn</Text>
 
-        <Form 
-          name="login" 
+        <Form
+          name="login"
           form={form}
-          layout="vertical" 
+          layout="vertical"
           onFinish={onFinish}
           onFinishFailed={onFinishFailed}
           style={{ marginTop: 24, textAlign: "left" }}
@@ -86,37 +91,37 @@ const Login: React.FC = () => {
             <Input placeholder="you@company.com" />
           </Form.Item>
 
-          <Form.Item 
-            name="password" 
-            label="Mật khẩu" 
-            rules={[
-              { required: true, message: "Vui lòng nhập mật khẩu" },
-            ]}
+          <Form.Item
+            name="password"
+            label="Mật khẩu"
+            rules={[{ required: true, message: "Vui lòng nhập mật khẩu" }]}
           >
             <Input.Password placeholder="Nhập mật khẩu" />
           </Form.Item>
 
           {error && (
             <Form.Item>
-              <div style={{ 
-                padding: 12, 
-                backgroundColor: '#fff2f0', 
-                border: '1px solid #ffccc7', 
-                borderRadius: 6, 
-                color: '#cf1322',
-                marginBottom: 16 
-              }}>
+              <div
+                style={{
+                  padding: 12,
+                  backgroundColor: "#fff2f0",
+                  border: "1px solid #ffccc7",
+                  borderRadius: 6,
+                  color: "#cf1322",
+                  marginBottom: 16,
+                }}
+              >
                 {error}
               </div>
             </Form.Item>
           )}
 
           <Form.Item>
-            <Button 
-              type="primary" 
-              htmlType="submit" 
+            <Button
+              type="primary"
+              htmlType="submit"
               loading={loading}
-              block 
+              block
               style={{ height: 40, fontWeight: 500 }}
             >
               {loading ? "Đang đăng nhập..." : "Đăng nhập"}
