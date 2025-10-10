@@ -4,6 +4,7 @@ import Register from '../pages/Singin'
 import Login from '../pages/Login'
 import SubjectsPage from '../pages/SubjectsPage'
 import ProtectedRoute from '../components/ProtectedRoute'
+import HomePage from '../pages/HomePage'
 
 export const router = createBrowserRouter([
     {
@@ -20,5 +21,11 @@ export const router = createBrowserRouter([
             children: React.createElement(SubjectsPage)
         })
     },
+    {
+        path: "home",
+        element: React.createElement(ProtectedRoute, {
+            children: React.createElement(HomePage)
+        })
+    }
 
 ])

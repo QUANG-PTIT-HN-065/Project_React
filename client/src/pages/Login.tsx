@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Form, Input, Button, Typography, message } from "antd";
+import { Form, Input, Button, Typography, message, Checkbox } from "antd";
 import type { ValidateErrorEntity } from "rc-field-form/lib/interface";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import type { LoginForm } from "../interface/interface";
@@ -12,7 +12,7 @@ const Login: React.FC = () => {
   const [form] = Form.useForm<LoginForm>();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { loading, error, isAuthenticated, user } = useAppSelector(state => state.auth);
+  const { loading, error, isAuthenticated, user } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
     if (isAuthenticated && user) {
@@ -39,7 +39,7 @@ const Login: React.FC = () => {
       if (err instanceof Error) {
         message.error(err.message || "Đăng nhập thất bại");
       } else {
-        message.error("Đăng nhập thất bại");
+        // message.error("Đăng nhập thất bại");
       }
     }
   };
@@ -72,14 +72,7 @@ const Login: React.FC = () => {
         </Title>
         <Text type="secondary">Đăng nhập vào tài khoản của bạn</Text>
 
-        <Form
-          name="login"
-          form={form}
-          layout="vertical"
-          onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
-          style={{ marginTop: 24, textAlign: "left" }}
-        >
+        <Form name="login" form={form} layout="vertical" onFinish={onFinish} onFinishFailed={onFinishFailed} style={{ marginTop: 24, textAlign: "left" }}>
           <Form.Item
             name="email"
             label="Email"
@@ -91,11 +84,7 @@ const Login: React.FC = () => {
             <Input placeholder="you@company.com" />
           </Form.Item>
 
-          <Form.Item
-            name="password"
-            label="Mật khẩu"
-            rules={[{ required: true, message: "Vui lòng nhập mật khẩu" }]}
-          >
+          <Form.Item name="password" label="Mật khẩu" rules={[{ required: true, message: "Vui lòng nhập mật khẩu" }]}>
             <Input.Password placeholder="Nhập mật khẩu" />
           </Form.Item>
 
@@ -116,14 +105,12 @@ const Login: React.FC = () => {
             </Form.Item>
           )}
 
+          <div className="mb-5">
+            <Checkbox>Nhớ tài khoản</Checkbox>
+            <RouterLink to="/" style={{ float: "right" }}>Quên mật khẩu?</RouterLink>
+          </div>
           <Form.Item>
-            <Button
-              type="primary"
-              htmlType="submit"
-              loading={loading}
-              block
-              style={{ height: 40, fontWeight: 500 }}
-            >
+            <Button type="primary" htmlType="submit" loading={loading} block style={{ height: 40, fontWeight: 500 }}>
               {loading ? "Đang đăng nhập..." : "Đăng nhập"}
             </Button>
           </Form.Item>

@@ -21,7 +21,6 @@ const SubjectManagement: React.FC = () => {
   const [addEditModal, setAddEditModal] = useState(false);
   const [form] = Form.useForm();
 
-
   useEffect(() => {
     dispatch(fetchSubjects());
   }, [dispatch]);
@@ -109,7 +108,6 @@ const SubjectManagement: React.FC = () => {
 
   return (
     <div>
-      {/* HEADER */}
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-xl font-semibold">Môn học</h1>
         <div className="flex gap-2">

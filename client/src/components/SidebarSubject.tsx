@@ -57,7 +57,7 @@ export default function SidebarSubject({ activeKey, onMenuClick }: SidebarSubjec
         style={{ border: "none", backgroundColor: "#F6F8F9" }}
         onClick={handleMenuClick}
       >
-        <Menu.Item key="1" icon={<PieChartOutlined />}>
+        <Menu.Item key="1" style={{ cursor: "no-drop"}} icon={<PieChartOutlined/>}>
           Thống kê
         </Menu.Item>
         <Menu.Item key="2" icon={<BookOutlined />}>

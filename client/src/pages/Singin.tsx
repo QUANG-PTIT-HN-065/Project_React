@@ -38,11 +38,11 @@ const Signin: React.FC = () => {
       return Promise.reject(new Error("Không kiểm tra được email"));
     }
   };
-  
+
   const onFinish = async (values: Users) => {
     try {
       const user: Users = {
-        id: Date.now(), 
+        id: Date.now(),
         first_name: values.first_name,
         last_name: values.last_name,
         email: values.email,
@@ -105,8 +105,19 @@ const Signin: React.FC = () => {
             </Form.Item>
           </div>
 
-          <Form.Item name="email" label="Email" rules={[{ required: true, message: "Vui lòng nhập email" }, { type: "email", message: "Email không hợp lệ" }, { validator: validateEmailUnique }]}>
-            <Input placeholder="you@company.com" />
+          <Form.Item
+            name="email"
+            label="Email"
+            rules={[
+              { required: true, message: "Vui lòng nhập email" },
+              {
+                pattern: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com)$/,
+                message: "Email Khong hợp lệ ",
+              },
+              { validator: validateEmailUnique },
+            ]}
+          >
+            <Input placeholder="you@company.com" autoComplete ="off" />
           </Form.Item>
 
           <Form.Item
@@ -114,7 +125,7 @@ const Signin: React.FC = () => {
             label="Mật khẩu"
             rules={[
               { required: true, message: "Vui lòng nhập mật khẩu" },
-              { min: 6, message: "Mật khẩu phải có ít nhất 6 ký tự" },
+              { min: 8, message: "Mật khẩu phải có ít nhất 8 ký tự" },
               { pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, message: "Mật khẩu phải chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 số" },
             ]}
           >

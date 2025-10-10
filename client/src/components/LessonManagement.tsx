@@ -6,6 +6,7 @@ import type { Lessons } from "../interface/interface";
 import { useAppDispatch, useAppSelector } from "../hooks/hook";
 import { fetchLessons, deleteLesson, toggleStatus } from "../redux/slice/lessonSlice";
 import LessonModal from "../components/LessonModal";
+import { sortData } from "../ultils/SortData";
 
 const LessonManagement: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -18,23 +19,11 @@ const LessonManagement: React.FC = () => {
     return Array.from(new Set(data.map((l) => l.subject_name)));
   }, [data]);
 
-  const sortLessons = (lessons: Lessons[]) => {
-    return [...lessons].sort((a, b) => {
-      const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
-      const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
-      return timeB - timeA;
-    });
-  };
+  const filteredData: Lessons[] = useMemo(() => {
+    const result: Lessons[] = filterSubject === "all" ? data : data.filter((lesson) => lesson.subject_name === filterSubject);
 
-  const filteredData = useMemo(() => {
-  const result =
-    filterSubject === "all"
-      ? data
-      : data.filter((lesson) => lesson.subject_name === filterSubject);
-
-  return sortLessons(result); 
-}, [data, filterSubject]);
-
+    return sortData(result) as Lessons[];
+  }, [data, filterSubject]);
 
   useEffect(() => {
     dispatch(fetchLessons());
