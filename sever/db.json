@@ -1,113 +1,138 @@
 {
   "users": [
     {
-      "id": 1759681769179,
+      "id": 1760272528900,
       "first_name": "quang",
       "last_name": "tran",
-      "email": "quang@gami.nv",
-      "password": "Quang1234",
+      "email": "Quangchsga@gmail.com",
+      "password": "Quang12345",
       "agreement": true,
-      "created_at": "2025-10-05T16:29:29.179Z"
+      "created_at": "2025-10-12T12:35:28.900Z"
     }
   ],
   "subjects": [
     {
-      "id": 4,
-      "subject_name": "HTML, CSS",
-      "created_at": "2022-03-01T00:00:00.000Z",
-      "status": "incomplete"
-    },
-    {
-      "subject_name": "Python",
+      "subject_name": "Cấu trúc dữ liệu và giải thuật",
       "status": "completed",
-      "id": 1759685405438,
-      "created_at": "2025-10-05T17:30:05.438Z"
+      "created_at": "2025-10-14T13:59:53.824Z",
+      "id": 1
     },
     {
       "subject_name": "Lập Trình C",
+      "status": "completed",
+      "created_at": "2025-10-14T13:59:59.686Z",
+      "id": 2
+    },
+    {
+      "subject_name": "Lập trình Frontend với React.js",
+      "status": "completed",
+      "created_at": "2025-10-14T14:00:09.612Z",
+      "id": 3
+    },
+    {
+      "subject_name": "Python",
       "status": "incomplete",
-      "id": 1759688595283,
-      "created_at": "2025-10-05T18:23:15.283Z"
+      "created_at": "2025-10-14T14:01:25.291Z",
+      "id": 4
     },
     {
       "subject_name": "MySQL",
       "status": "completed",
-      "id": 1759711866893,
-      "created_at": "2025-10-06T00:51:06.893Z"
+      "created_at": "2025-10-14T14:01:34.927Z",
+      "id": 5
+    },
+    {
+      "subject_name": "Lập trình Frontend cơ bản",
+      "status": "completed",
+      "created_at": "2025-10-14T14:02:03.363Z",
+      "id": 6
     }
   ],
   "lessons": [
     {
-      "id": 1,
-      "lesson_name": "Lập Trình C",
-      "time": "120 phút",
-      "subject_name": "C",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 01: Giới thiệu về lập trình C",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:45:26.646Z",
+      "status": "pending",
+      "id": 1
     },
     {
-      "id": 2,
-      "lesson_name": "Lập trình Frontend với ReactJS",
-      "time": "120 phút",
-      "subject_name": "HTML, CSS",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 02: Biến và kiểu dữ liệu",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:45:49.693Z",
+      "status": "pending",
+      "id": 2
     },
     {
-      "id": 3,
-      "lesson_name": "Lập trình Backend với Spring boot",
-      "time": "120 phút",
-      "subject_name": "Backend",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 03: Toán tử và biểu thức",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:46:15.545Z",
+      "status": "pending",
+      "id": 3
     },
     {
-      "id": 4,
-      "lesson_name": "Lập trình Frontend với VueJS",
-      "time": "120 phút",
-      "subject_name": "Frontend",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 04: Cấu trúc điều khiển (if, switch)",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:46:39.380Z",
+      "status": "pending",
+      "id": 4
     },
     {
-      "id": 5,
-      "lesson_name": "Giải Tích",
-      "time": "120 phút",
-      "subject_name": "HTML, CSS",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 05: Vòng lặp (for, while, do-while)",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:46:55.616Z",
+      "status": "pending",
+      "id": 5
     },
     {
-      "id": 6,
-      "lesson_name": "Cấu Trúc Dữ Liệu Và Giải Thuật",
-      "time": "120 phút",
-      "subject_name": "câu trúc dữ liệu",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 06: Hàm và truyền tham số",
+      "subject_name": "Lập Trình C",
+      "time": 120,
+      "created_at": "2025-10-13T02:47:11.837Z",
+      "status": "pending",
+      "id": 6
     },
     {
-      "id": 7,
-      "lesson_name": "Triết Học Đại Cương",
-      "time": "120 phút",
-      "subject_name": "HTML, CSS",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 01: Giới thiệu HTML & CSS",
+      "subject_name": "Lập trình Frontend cơ bản",
+      "time": 110,
+      "created_at": "2025-10-13T02:50:30.332Z",
+      "id": 7
     },
     {
-      "id": 8,
-      "lesson_name": "Toán cao cấp",
-      "time": "120 phút",
-      "subject_name": "HTML, CSS",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 02: Cấu trúc trang web và thẻ cơ bản",
+      "subject_name": "Lập trình Frontend cơ bản",
+      "time": 120,
+      "created_at": "2025-10-13T02:51:06.313Z",
+      "status": "completed",
+      "id": 8
     },
     {
-      "id": 9,
-      "lesson_name": "Tiếng Anh chuyên ngành",
-      "time": "120 phút",
-      "subject_name": "HTML, CSS",
-      "status": "incomplete",
-      "created_at": "2020-10-06T02:00:59.719Z"
+      "lesson_name": "Session 03: CSS cơ bản và bố cục Flexbox",
+      "subject_name": "Lập trình Frontend cơ bản",
+      "time": 110,
+      "created_at": "2025-10-13T02:52:18.377Z",
+      "id": 9
+    },
+    {
+      "lesson_name": "Session 05: Sự kiện và xử lý tương tác",
+      "subject_name": "Lập trình Frontend cơ bản",
+      "time": 120,
+      "created_at": "2025-10-13T02:52:59.186Z",
+      "status": "completed",
+      "id": 11
+    },
+    {
+      "lesson_name": "Session 04: JavaScript cơ bản và DOM",
+      "subject_name": "Lập trình Frontend cơ bản",
+      "time": 120,
+      "created_at": "2025-10-14T14:08:17.982Z",
+      "id": 13
     }
   ]
 }

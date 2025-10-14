@@ -1,44 +1,83 @@
-// src/redux/slice/lessonSlice.ts
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import type { PayloadAction } from "@reduxjs/toolkit";
-import type { Lessons } from "../../interface/interface";
-import { lessonApi } from "../../apis/API";
+import type { Lessons, LessonState, FetchParamsLessons } from "../../interface/interface";
+import { api } from "../../ultils/callAPI";
+import type { RootState } from "../store";
 
-export const fetchLessons = createAsyncThunk("lessons/fetchAll", async () => {
-  return await lessonApi.getAll();
-});
+//  FETCH LESSONS 
+export const fetchLessons = createAsyncThunk(
+  "lessons/fetch",
+  async (params: FetchParamsLessons) => {
+    const {
+      page = 1,
+      limit = 5,
+      search,
+      subject,
+      sortBy = "created_at",
+      sortOrder = "desc",
+    } = params;
 
-export const addLesson = createAsyncThunk("lessons/add", async (lesson: Omit<Lessons, "id" | "created_at">) => {
-  return await lessonApi.add(lesson);
-});
+    const query: Record<string, string | number> = {
+      _page: page,
+      _limit: limit,
+    };
 
-export const updateLesson = createAsyncThunk("lessons/update", async (lesson: Lessons) => {
-  return await lessonApi.update(lesson);
-});
+    if (search) query.q = search;
+    if (subject && subject !== "all") query.subject_name = subject;
+    if (sortBy) query._sort = sortBy;
+    if (sortOrder) query._order = sortOrder;
 
-export const deleteLesson = createAsyncThunk("lessons/delete", async (id: number) => {
-  await lessonApi.delete(id);
-  return id;
-});
-
-export const toggleStatus = createAsyncThunk(
-  "lessons/toggleStatus",
-  async ({ id, status }: { id: number; status: "completed" | "incomplete" }) => {
-    await lessonApi.toggleStatus(id, status);
-    return { id, status };
+    const res = await api.get("/lessons", { params: query });
+    return {
+      items: res.data as Lessons[],
+      total: Number(res.headers["x-total-count"] || 0),
+    };
   }
 );
 
-interface LessonState {
-  data: Lessons[];
-  loading: boolean;
-  error: string | null;
-}
+//  ADD LESSON 
+export const addLesson = createAsyncThunk(
+  "lessons/add",
+  async (data: Omit<Lessons, "id">) => {
+    const res = await api.post("/lessons", {
+      ...data,
+      created_at: new Date().toISOString(),
+    });
+    return res.data as Lessons;
+  }
+);
 
+//  UPDATE LESSON 
+export const updateLesson = createAsyncThunk(
+  "lessons/update",
+  async ({ id, ...data }: Partial<Lessons> & { id: number }, { getState }) => {
+    const state = getState() as RootState;
+    const existing = state.lessons.data.find((l) => l.id === id);
+
+    const res = await api.put(`/lessons/${id}`, {
+      ...data,
+      created_at: existing?.created_at ?? new Date().toISOString(), 
+    });
+
+    return res.data as Lessons;
+  }
+);
+
+
+//  DELETE LESSON 
+export const deleteLesson = createAsyncThunk(
+  "lessons/delete",
+  async (id: number) => {
+    await api.delete(`/lessons/${id}`);
+    return id;
+  }
+);
+
+//  SLICE 
 const initialState: LessonState = {
   data: [],
   loading: false,
   error: null,
+  total: 0,
 };
 
 const lessonSlice = createSlice({
@@ -47,34 +86,39 @@ const lessonSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      // getAll
+      // FETCH
       .addCase(fetchLessons.pending, (state) => {
         state.loading = true;
       })
-      .addCase(fetchLessons.fulfilled, (state, action: PayloadAction<Lessons[]>) => {
+      .addCase(fetchLessons.fulfilled, (state, action) => {
         state.loading = false;
-        state.data = action.payload;
+        state.data = action.payload.items;
+        state.total = action.payload.total;
       })
-      .addCase(fetchLessons.rejected, (state) => {
+      .addCase(fetchLessons.rejected, (state, action) => {
         state.loading = false;
-        state.error = "Không tải được bài học";
+        state.error = action.error.message || null;
       })
-      // add
-      .addCase(addLesson.fulfilled, (state, action: PayloadAction<Lessons>) => {
-        state.data.push(action.payload);
+
+      // ADD
+      .addCase(addLesson.fulfilled, (state, action) => {
+        state.data.unshift(action.payload);
+        state.total += 1;
       })
-      // update
-      .addCase(updateLesson.fulfilled, (state, action: PayloadAction<Lessons>) => {
-        state.data = state.data.map((l) => (l.id === action.payload.id ? action.payload : l));
+
+      // UPDATE 
+      .addCase(updateLesson.fulfilled, (state, action) => {
+        const idx = state.data.findIndex((l) => l.id === action.payload.id);
+        if (idx !== -1) {
+          const oldCreatedAt = state.data[idx].created_at;
+          state.data[idx] = { ...action.payload, created_at: oldCreatedAt };
+        }
       })
-      // delete
-      .addCase(deleteLesson.fulfilled, (state, action: PayloadAction<number>) => {
+
+      // DELETE
+      .addCase(deleteLesson.fulfilled, (state, action) => {
         state.data = state.data.filter((l) => l.id !== action.payload);
-      })
-      // toggle status
-      .addCase(toggleStatus.fulfilled, (state, action) => {
-        const { id, status } = action.payload;
-        state.data = state.data.map((l) => (l.id === id ? { ...l, status } : l));
+        state.total -= 1;
       });
   },
 });

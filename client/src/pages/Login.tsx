@@ -18,8 +18,10 @@ const Login: React.FC = () => {
     if (isAuthenticated && user) {
       if (user.role === "admin") {
         sessionStorage.setItem("page", "subject");
+        localStorage.setItem("status", "admin");
         navigate("/subjects");
       } else {
+        localStorage.setItem("status", "user")
         navigate("/home");
       }
     }
@@ -38,8 +40,6 @@ const Login: React.FC = () => {
     } catch (err: unknown) {
       if (err instanceof Error) {
         message.error(err.message || "Đăng nhập thất bại");
-      } else {
-        // message.error("Đăng nhập thất bại");
       }
     }
   };

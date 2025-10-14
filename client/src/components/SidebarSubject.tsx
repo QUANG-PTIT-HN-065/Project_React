@@ -5,11 +5,7 @@ import {
   FileTextOutlined,
 } from "@ant-design/icons";
 import BookImg from "../assets/stack-of-books.png"
-
-interface SidebarSubjectProps {
-  activeKey: string;
-  onMenuClick: (key: string) => void;
-}
+import type { SidebarSubjectProps } from "../interface/interface";
 
 export default function SidebarSubject({ activeKey, onMenuClick }: SidebarSubjectProps) {
   const handleMenuClick = (e: { key: string }) => {

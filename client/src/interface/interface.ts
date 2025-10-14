@@ -17,17 +17,24 @@ export interface Users {
 export interface Subjects {
   id: number;
   subject_name: string;
-  created_at?: string;
   status: "completed" | "incomplete";
+  created_at?: string;
 }
 
 export interface Lessons {
   id: number;
   lesson_name: string;
-  time: string;
   subject_name: string;
-  status: "completed" | "incomplete";
+  time: string;
+  status: "completed" | "pending";
   created_at?: string;
+}
+
+export interface LessonState {
+  data: Lessons[];
+  loading: boolean;
+  error: string | null;
+  total: number;
 }
 
 export interface SigninForm {
@@ -41,4 +48,51 @@ export interface SigninForm {
 export interface LoginForm {
   email: string;
   password: string;
+}
+
+export interface FetchParams {
+  page?: number;
+  limit?: number;
+  search?: string;
+  status?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+}
+
+export interface FetchParamsLessons {
+  page?: number;
+  limit?: number;
+  search?: string;
+  subject?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+}
+
+export interface SubjectModalProps {
+  open: boolean;
+  onClose: () => void;
+  onSave: (values: Omit<Subjects, "id">) => Promise<void>;
+  editData?: Subjects | null;
+}
+
+export interface SidebarSubjectProps {
+  activeKey: string;
+  onMenuClick: (key: string) => void;
+}
+
+export interface LessonModalProps {
+  open: boolean;
+  onClose: () => void;
+  editData: Lessons | null;
+  onSave: (newLesson: Lessons) => Promise<void>;
+}
+
+export interface CourseCardProps {
+  title: string;
+  status: "completed" | "incomplete";
+  sessions: Lessons[];
+}
+
+export interface ProtectedRouteProps {
+  children: React.ReactNode;
 }

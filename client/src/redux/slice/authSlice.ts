@@ -18,7 +18,7 @@ const initialState: AuthState = {
   isAuthenticated: !!storedUser, 
 };
 
-// ==================== LOGIN ====================
+//  LOGIN 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async (data: LoginForm, { rejectWithValue }) => {
@@ -38,7 +38,7 @@ export const loginUser = createAsyncThunk(
   }
 );
 
-// ==================== REGISTER ====================
+//  REGISTER 
 export const registerUserThunk = createAsyncThunk(
   "auth/registerUser",
   async (user: Users, { rejectWithValue }) => {
@@ -55,7 +55,7 @@ export const registerUserThunk = createAsyncThunk(
   }
 );
 
-// ==================== SLICE ====================
+//  SLICE 
 const authSlice = createSlice({
   name: "auth",
   initialState,
